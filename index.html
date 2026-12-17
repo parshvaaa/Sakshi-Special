@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09050b">
+
+<title>A Story Written for Sakshi ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #09050b;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+:root {
+  --pink: #ff79b0;
+  --light: #ffc3dc;
+  --red: #ff386f;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  opacity: .5;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; transform: scale(.7); }
+  to { opacity: .9; transform: scale(1.5); }
+}
+
+section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 90px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero {
+  background: radial-gradient(ellipse at center, #361026 0%, #160914 45%, #09050b 80%);
+}
+
+.tag {
+  color: var(--pink);
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 9vw, 75px);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 25px 0;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  color: var(--pink);
+  font-size: clamp(55px, 12vw, 100px);
+  text-shadow: 0 0 30px #ff398b77;
+}
+
+p {
+  max-width: 570px;
+  font-size: 15px;
+  line-height: 2;
+  color: #d9cbd4;
+  font-weight: 300;
+}
+
+.heart {
+  font-size: 65px;
+  margin: 20px;
+  animation: heartbeat 1.6s infinite;
+  filter: drop-shadow(0 0 18px #ff398b);
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.17); }
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 15px 30px;
+  border: 1px solid #ff80b5;
+  border-radius: 50px;
+  color: white;
+  text-decoration: none;
+  background: linear-gradient(120deg, #ff397f, #9f245a);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #ff397f44;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px #ff397f88;
+}
+
+.btn-outline {
+  background: transparent;
+  box-shadow: none;
+}
+
+.divider {
+  width: 75px;
+  height: 1px;
+  background: var(--pink);
+  margin: 30px auto;
+  box-shadow: 0 0 15px var(--pink);
+}
+
+.story {
+  background: linear-gradient(180deg, #09050b, #190b17, #09050b);
+}
+
+.story-card {
+  max-width: 650px;
+  padding: 35px 25px;
+  border: 1px solid #ff8bb52c;
+  background: #ffffff08;
+  border-radius: 22px;
+  backdrop-filter: blur(10px);
+}
+
+.gallery {
+  background: radial-gradient(ellipse at center, #2a1022, #09050b 75%);
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 22px;
+  width: 100%;
+  max-width: 850px;
+  margin-top: 35px;
+}
+
+.photo-card {
+  height: 300px;
+  border: 1px solid #ff84b7;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(145deg, #38152a, #100914);
+  box-shadow: 0 10px 35px #0008;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #ffc0d9;
+  gap: 12px;
+}
+
+.photo-placeholder span {
+  font-size: 40px;
+}
+
+.message {
+  background: linear-gradient(180deg, #09050b, #260e20, #09050b);
+}
+
+.proposal {
+  background: radial-gradient(ellipse at center, #51152f, #190914 55%, #09050b);
+}
+
+.final-title {
+  color: #ffb2d1;
+  text-shadow: 0 0 30px #ff398b88;
+}
+
+.choice-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.response {
+  display: none;
+  max-width: 550px;
+  margin-top: 35px;
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid #ff9fc7;
+  background: #ffffff10;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+  padding: 35px 15px;
+  text-align: center;
+  color: #b49ba9;
+  font-size: 11px;
+  letter-spacing: 2px;
+  background: #09050b;
+}
+
+@media(max-width:600px) {
+  section { padding: 75px 20px; }
+  .photos { grid-template-columns: 1fr; max-width: 300px; }
+  .photo-card { height: 350px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<!-- INTRO -->
+<section class="hero" id="home">
+
+  <div class="tag">A SPECIAL LITTLE SURPRISE</div>
+
+  <div class="heart">💗</div>
+
+  <p>Some stories are not written in books...</p>
+
+  <h1>
+    They are written<br>
+    <span class="script">from the heart.</span>
+  </h1>
+
+  <p>And this little story is dedicated to someone special.</p>
+
+  <button class="btn" onclick="go('story')">
+    Open Your Surprise ✨
+  </button>
+
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+
+  <div class="tag">CHAPTER 01 · THE BEGINNING</div>
+
+  <h1>Hey, <span class="script">Sakshi</span></h1>
+
+  <div class="divider"></div>
+
+  <div class="story-card">
+
+    <p>
+      I don't know where to begin...
+      <br><br>
+      But I wanted to create something special
+      just to tell you something that words
+      sometimes cannot express.
+      <br><br>
+      Kabhi-kabhi life mein kuch log aate hain
+      aur bina kuch special kiye bhi
+      din ko special bana dete hain.
+      <br><br>
+      And somehow, you became one of those people.
+    </p>
+
+  </div>
+
+  <button class="btn" onclick="go('feelings')">
+    Continue Reading ❤️
+  </button>
+
+</section>
+
+<!-- FEELINGS -->
+<section class="message" id="feelings">
+
+  <div class="tag">CHAPTER 02 · SOMETHING SPECIAL</div>
+
+  <h1 class="script">A Little Confession...</h1>
+
+  <div class="divider"></div>
+
+  <p>
+    There's something about you, Sakshi,
+    that makes you different.
+    <br><br>
+    Tumhari smile, tumhari baatein,
+    aur tumhari little little things...
+    <br><br>
+    I genuinely enjoy them.
+    <br><br>
+    Maybe I don't say it often,
+    but you have become someone
+    I really look forward to talking to.
+    <br><br>
+    And honestly...
+    I really like you. ❤️
+  </p>
+
+  <button class="btn" onclick="go('gallery')">
+    A Little More... 🌷
+  </button>
+
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="gallery" id="gallery">
+
+  <div class="tag">CHAPTER 03 · LITTLE MEMORIES</div>
+
+  <h1>Beautiful <span class="script">You</span></h1>
+
+  <p>
+    Some pictures deserve a special place.
+    <br>
+    And this space is reserved just for you.
+  </p>
+
+  <div class="photos">
+
+    <div class="photo-card">
+      <div class="photo-placeholder">
+        <span>📸</span>
+        <small>Sakshi's Photo 01</small>
+        <small>Add photo1.jpg later</small>
+      </div>
+      <img src="photo1.jpg" alt="Sakshi photo 1">
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-placeholder">
+        <span>🌸</span>
+        <small>Sakshi's Photo 02</small>
+        <small>Add photo2.jpg later</small>
+      </div>
+      <img src="photo2.jpg" alt="Sakshi photo 2">
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-placeholder">
+        <span>💗</span>
+        <small>Sakshi's Photo 03</small>
+        <small>Add photo3.jpg later</small>
+      </div>
+      <img src="photo3.jpg" alt="Sakshi photo 3">
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="go('letter')">
+    One Last Thing... 💌
+  </button>
+
+</section>
+
+<!-- LETTER -->
+<section class="message" id="letter">
+
+  <div class="tag">CHAPTER 04 · FROM MY HEART</div>
+
+  <div class="heart">💌</div>
+
+  <h1 class="script">Dear Sakshi,</h1>
+
+  <p>
+    I made this little website because
+    I wanted to do something different.
+    <br><br>
+    I don't want to make any big promises
+    or write a perfect love story.
+    <br><br>
+    I just want to be honest about my feelings.
+    <br><br>
+    I would love to know you better,
+    spend time with you,
+    and maybe create something beautiful together.
+    <br><br>
+    No expectations, no pressure.
+    Just a genuine feeling. ❤️
+  </p>
+
+  <button class="btn" onclick="go('proposal')">
+    The Final Question ❤️
+  </button>
+
+</section>
+
+<!-- PROPOSAL -->
+<section class="proposal" id="proposal">
+
+  <div class="tag">THE MOST IMPORTANT MOMENT</div>
+
+  <div class="heart">❤️</div>
+
+  <h1 class="final-title">
+    Sakshi...
+  </h1>
+
+  <h1 class="script">
+    Will you give us a chance?
+  </h1>
+
+  <div class="divider"></div>
+
+  <p>
+    Would you like to explore something special
+    together and see where this story goes?
+    <br><br>
+    Whatever your answer is,
+    I'll respect your feelings.
+  </p>
+
+  <div class="choice-buttons">
+
+    <button class="btn" onclick="answer('yes')">
+      YES ❤️
+    </button>
+
+    <button class="btn btn-outline" onclick="answer('time')">
+      I need some time 🌸
+    </button>
+
+    <button class="btn btn-outline" onclick="answer('no')">
+      I don't feel the same
+    </button>
+
+  </div>
+
+  <div class="response" id="response"></div>
+
+</section>
+
+<footer>
+  MADE WITH CARE ❤️ JUST FOR SAKSHI
+  <br><br>
+  A little story, written from the heart.
+</footer>
+
+<script>
+
+// Star animation
+const stars = document.getElementById("stars");
+
+for(let i = 0; i < 65; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  stars.appendChild(star);
+}
+
+// Navigation
+function go(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// Photo placeholders
+document.querySelectorAll(".photo-card img").forEach(img => {
+  img.onload = function() {
+    img.style.display = "block";
+    img.previousElementSibling.style.display = "none";
+  };
+
+  img.onerror = function() {
+    img.style.display = "none";
+  };
+});
+
+// Proposal response
+function answer(type) {
+
+  const response = document.getElementById("response");
+
+  response.style.display = "block";
+
+  if(type === "yes") {
+    response.innerHTML = `
+      <div class="heart">💗</div>
+      <h2 class="script">Thank You, Sakshi!</h2>
+      <br>
+      <p>
+        This makes me really happy.
+        Let's take things slowly and
+        create beautiful memories together.
+        <br><br>
+        Here's to a beautiful beginning! ❤️
+      </p>
+    `;
+  }
+
+  else if(type === "time") {
+    response.innerHTML = `
+      <div class="heart">🌷</div>
+      <h2 class="script">Take Your Time</h2>
+      <br>
+      <p>
+        There's absolutely no hurry.
+        Your feelings matter,
+        and I'll respect your decision.
+        <br><br>
+        Thank you for reading my little story.
+      </p>
+    `;
+  }
+
+  else {
+    response.innerHTML = `
+      <div class="heart">🌸</div>
+      <h2 class="script">Thank You, Sakshi</h2>
+      <br>
+      <p>
+        Thank you for being honest.
+        I respect your feelings
+        and wish you happiness.
+        <br><br>
+        Take care! ❤️
+      </p>
+    `;
+  }
+
+  response.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+</script>
+
+</body>
+</html>
